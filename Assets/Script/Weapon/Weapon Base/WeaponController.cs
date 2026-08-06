@@ -3,19 +3,15 @@ using UnityEngine;
 public class WeaponController : MonoBehaviour
 {
     [Header("weapons stats")]
-    public GameObject prefab;
-    public float damage;
-    public float speed;
-    public float cooldown;
+    public WeaponScriptableObject weaponData;
     float currentCooldown;
-    public int pierce;
 
     protected PlayerMovement pm;
 
     protected virtual void Start()
     {
         pm = FindAnyObjectByType<PlayerMovement>();
-        currentCooldown = cooldown;
+        currentCooldown = weaponData.cooldown;
     }
 
     // Update is called once per frame
@@ -30,6 +26,6 @@ public class WeaponController : MonoBehaviour
 
     protected virtual void Attack()
     {
-        currentCooldown = cooldown;
+        currentCooldown = weaponData.cooldown;
     }
 }

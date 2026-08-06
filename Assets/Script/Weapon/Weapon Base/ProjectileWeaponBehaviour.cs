@@ -4,6 +4,7 @@ public class ProjectileWeaponBehaviour : MonoBehaviour
 {
     protected Vector3 direction;
     public float destroyAfterSecond;
+    public WeaponScriptableObject weaponData;
 
     protected virtual void Start()
     {

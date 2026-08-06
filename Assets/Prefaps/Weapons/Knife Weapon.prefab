@@ -106,3 +106,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnifeBehaviour
   destroyAfterSecond: 3
+  weaponData: {fileID: 11400000, guid: 3a7ada1956a6508279f0e8da3d3f53f8, type: 2}

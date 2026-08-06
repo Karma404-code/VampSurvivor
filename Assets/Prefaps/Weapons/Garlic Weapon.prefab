@@ -105,4 +105,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a53ffec96fa13daf3adda7ede38c277c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarlicBehaviour
-  destroyAfterSecond: 3
+  destroyAfterSecond: 2
+  weaponData: {fileID: 11400000, guid: 6e05898a6cce4b6f783b1e83d69fc99b, type: 2}
