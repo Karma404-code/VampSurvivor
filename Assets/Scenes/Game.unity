@@ -811,6 +811,7 @@ GameObject:
   - component: {fileID: 631310166}
   - component: {fileID: 631310168}
   - component: {fileID: 631310167}
+  - component: {fileID: 631310169}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1014,7 +1015,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa3d24605d9d704f9836d8d5ad157294, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 5
+  characterData: {fileID: 11400000, guid: 148c527b2c63d24d7be49c4fd1827688, type: 2}
+--- !u!114 &631310169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631310161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d10478d318d5bc03b345c8614f4eaed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStat
+  characterData: {fileID: 11400000, guid: 148c527b2c63d24d7be49c4fd1827688, type: 2}
+  experience: 0
+  level: 1
+  experienceCap: 0
+  levelRanges:
+  - startLevel: 1
+    endLevel: 3
+    experienceCapIncrease: 100
+  - startLevel: 1
+    endLevel: 5
+    experienceCapIncrease: 15
+  - startLevel: 4
+    endLevel: 6
+    experienceCapIncrease: 200
 --- !u!1 &732789513
 GameObject:
   m_ObjectHideFlags: 0
@@ -1325,7 +1352,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1524417014}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc4330a487d1ce13289ee4e329ae5b8c, type: 3}
   m_Name: 

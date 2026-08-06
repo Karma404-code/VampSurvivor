@@ -2,8 +2,10 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float moveSpeed;
+
     Rigidbody2D rb;
+    public CharacterScriptableObject characterData;
+
     [HideInInspector]
     public Vector2 MoveDir {get; set;}
     [HideInInspector]
@@ -56,6 +58,6 @@ public class PlayerMovement : MonoBehaviour
 
     void Move()
     {
-        rb.linearVelocity = new Vector2(MoveDir.x * moveSpeed, MoveDir.y * moveSpeed);
+        rb.linearVelocity = new Vector2(MoveDir.x * characterData.MoveSpeed, MoveDir.y * characterData.MoveSpeed);
     }
 }
