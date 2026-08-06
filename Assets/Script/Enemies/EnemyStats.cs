@@ -1,0 +1,29 @@
+using UnityEngine;
+
+public class EnemyStats : MonoBehaviour
+{
+    public EnemyScriptableObject enemyData;
+
+    float currentHealth;
+    float currentSpeed;
+    float currentDamage;
+
+    void Awake()
+    {
+        currentHealth = enemyData.MaxHealth;
+        currentSpeed = enemyData.MoveSpeed;
+        currentDamage = enemyData.Damage;
+    }
+
+    public void TakeDamange(float dmg)
+    {
+        currentHealth -= dmg;
+
+        if (currentHealth <= 0) Kill();
+    }
+
+    void Kill()
+    {
+        Destroy(gameObject);
+    }
+}
