@@ -10,10 +10,13 @@ public class PlayerMovement : MonoBehaviour
     public float LastHorizontalInput {get; set;}
     [HideInInspector]
     public float LastVerticalInput {get; set;}
+    [HideInInspector]
+    public Vector2 LastMovedVector {get; set;}
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        LastMovedVector = new Vector2(1f, 0f);
     }
 
     void Update()
@@ -36,11 +39,19 @@ public class PlayerMovement : MonoBehaviour
         if (MoveDir.x != 0)
         {
             LastHorizontalInput = MoveDir.x;
+            LastMovedVector = new Vector2(LastHorizontalInput, 0f);
         }
         if (MoveDir.y != 0)
         {
-        LastVerticalInput = MoveDir.y;
+            LastVerticalInput = MoveDir.y;
+            LastMovedVector = new Vector2(0f, LastVerticalInput);
         }
+        if (MoveDir.x !=0 && MoveDir.y != 0)
+        {
+            LastMovedVector = new Vector2(LastHorizontalInput, LastVerticalInput);
+        }
+
+
     }
 
     void Move()
