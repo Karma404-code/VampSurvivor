@@ -11,7 +11,7 @@ public class WeaponController : MonoBehaviour
     protected virtual void Start()
     {
         pm = FindAnyObjectByType<PlayerMovement>();
-        currentCooldown = weaponData.cooldown;
+        currentCooldown = weaponData.Cooldown;
     }
 
     // Update is called once per frame
@@ -26,6 +26,6 @@ public class WeaponController : MonoBehaviour
 
     protected virtual void Attack()
     {
-        currentCooldown = weaponData.cooldown;
+        currentCooldown = weaponData.Cooldown;
     }
 }

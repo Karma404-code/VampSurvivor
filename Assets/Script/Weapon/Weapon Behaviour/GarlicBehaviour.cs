@@ -1,10 +1,23 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class GarlicBehaviour : MeleeWeaponBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public List<GameObject> markedEnemies;
+
     protected override void Start()
     {
         base.Start();
     }
+
+    protected override void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Enemy") && !markedEnemies.Contains(other.gameObject))
+        {
+            EnemyStats enemyStats = other.GetComponent<EnemyStats>();
+            enemyStats.TakeDamange(currentDamage);
+
+            markedEnemies.Add(other.gameObject);
+        }
+    }  
 }

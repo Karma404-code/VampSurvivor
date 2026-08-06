@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Red Demon
   m_EditorClassIdentifier: Assembly-CSharp::EnemyScriptableObject
   moveSpeed: 3
-  maxHealth: 0
+  maxHealth: 10
   damage: 0

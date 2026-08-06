@@ -1484,6 +1484,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: RedDemon
       objectReference: {fileID: 0}
+    - target: {fileID: 952942946856998294, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 1904541784683648840, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
       propertyPath: enemyData
       value: 

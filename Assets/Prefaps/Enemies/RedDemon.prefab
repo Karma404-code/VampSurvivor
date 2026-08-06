@@ -13,9 +13,10 @@ GameObject:
   - component: {fileID: 7416534065112228217}
   - component: {fileID: 4854307435513059524}
   - component: {fileID: 1904541784683648840}
+  - component: {fileID: 8586780171889990023}
   m_Layer: 0
   m_Name: RedDemon
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -175,4 +176,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e9bf3423dae6a51db78ad9bf6e5b135, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  moveSpeed: 2
+  enemyData: {fileID: 11400000, guid: 74ae6e938caa6e5ff886f65f818d3268, type: 2}
+--- !u!114 &8586780171889990023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952942946856998294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae276979f8f239e71a9107760417df25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
+  enemyData: {fileID: 11400000, guid: 74ae6e938caa6e5ff886f65f818d3268, type: 2}
