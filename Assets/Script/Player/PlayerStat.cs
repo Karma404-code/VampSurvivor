@@ -5,11 +5,16 @@ public class PlayerStat : MonoBehaviour
 {
     public CharacterScriptableObject characterData;
 
-    float currentMoveSpeed;
-    float currentHealth;
-    float currentMight;
-    float currentRecovery;
-    float currentProjectileSpeed;
+    [HideInInspector]
+    public float currentMoveSpeed;
+    [HideInInspector]
+    public float currentHealth;
+    [HideInInspector]
+    public float currentMight;
+    [HideInInspector]
+    public float currentRecovery;
+    [HideInInspector]
+    public float currentProjectileSpeed;
 
     [Header("Experience/Level")]
     public int experience;

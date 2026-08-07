@@ -4,7 +4,7 @@ public class PlayerMovement : MonoBehaviour
 {
 
     Rigidbody2D rb;
-    public CharacterScriptableObject characterData;
+    public PlayerStat playerStat;
 
     [HideInInspector]
     public Vector2 MoveDir {get; set;}
@@ -17,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
+        playerStat = GetComponent<PlayerStat>();
         rb = GetComponent<Rigidbody2D>();
         LastMovedVector = new Vector2(1f, 0f);
     }
@@ -58,6 +59,6 @@ public class PlayerMovement : MonoBehaviour
 
     void Move()
     {
-        rb.linearVelocity = new Vector2(MoveDir.x * characterData.MoveSpeed, MoveDir.y * characterData.MoveSpeed);
+        rb.linearVelocity = new Vector2(MoveDir.x * playerStat.currentMoveSpeed, MoveDir.y * playerStat.currentMoveSpeed);
     }
 }

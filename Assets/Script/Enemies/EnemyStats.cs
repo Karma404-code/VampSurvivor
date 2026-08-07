@@ -4,14 +4,17 @@ public class EnemyStats : MonoBehaviour
 {
     public EnemyScriptableObject enemyData;
 
-    float currentHealth;
-    float currentSpeed;
-    float currentDamage;
+    [HideInInspector]
+    public float currentHealth;
+    [HideInInspector]
+    public float currentMoveSpeed;
+    [HideInInspector]
+    public float currentDamage;
 
     void Awake()
     {
         currentHealth = enemyData.MaxHealth;
-        currentSpeed = enemyData.MoveSpeed;
+        currentMoveSpeed = enemyData.MoveSpeed;
         currentDamage = enemyData.Damage;
     }
 
