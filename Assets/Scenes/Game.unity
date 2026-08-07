@@ -1408,6 +1408,71 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 3
   m_ColliderType: 1
+--- !u!1 &1861255423
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1861255425}
+  - component: {fileID: 1861255424}
+  m_Layer: 0
+  m_Name: Enemy Spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1861255424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1861255423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd0b898d84a62fe14a862e809ba33a5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  currentWaveCount: 0
+  waveList:
+  - waveName: Wave 1
+    enemyGroups:
+    - enemyName: Red Demon
+      enemyCount: 5
+      spawnCount: 0
+      enemyPrefab: {fileID: 952942946856998294, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
+    waveQuota: 0
+    spawnInterval: 3
+    spawnCount: 0
+  - waveName: Wave 2
+    enemyGroups:
+    - enemyName: Red Demon
+      enemyCount: 5
+      spawnCount: 0
+      enemyPrefab: {fileID: 952942946856998294, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
+    waveQuota: 0
+    spawnInterval: 3
+    spawnCount: 0
+  waveInterval: 3
+--- !u!4 &1861255425
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1861255423}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 637.6233, y: 680.86, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2090931891 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7685771220516167706, guid: 0d9c056d0181f4641b502e58c9186e98, type: 3}
@@ -1460,6 +1525,10 @@ PrefabInstance:
       value: RedDemon
       objectReference: {fileID: 0}
     - target: {fileID: 952942946856998294, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 952942946856998294, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
       propertyPath: m_TagString
       value: Enemy
       objectReference: {fileID: 0}
@@ -1467,6 +1536,10 @@ PrefabInstance:
       propertyPath: enemyData
       value: 
       objectReference: {fileID: 11400000, guid: 74ae6e938caa6e5ff886f65f818d3268, type: 2}
+    - target: {fileID: 1904541784683648840, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9121651175014619959, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.37
@@ -1682,3 +1755,4 @@ SceneRoots:
   - {fileID: 8265156383963851055}
   - {fileID: 1404636446}
   - {fileID: 1402981042391087032}
+  - {fileID: 1861255425}
