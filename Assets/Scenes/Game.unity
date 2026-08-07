@@ -1016,7 +1016,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa3d24605d9d704f9836d8d5ad157294, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  characterData: {fileID: 11400000, guid: 148c527b2c63d24d7be49c4fd1827688, type: 2}
+  playerStat: {fileID: 0}
 --- !u!114 &631310169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1030,6 +1030,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStat
   characterData: {fileID: 11400000, guid: 148c527b2c63d24d7be49c4fd1827688, type: 2}
+  currentHealth: 0
+  currentMoveSpeed: 0
+  currentMight: 0
+  currentRecovery: 0
+  currentProjectileSpeed: 0
   experience: 0
   level: 1
   experienceCap: 0

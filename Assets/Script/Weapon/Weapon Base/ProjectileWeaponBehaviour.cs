@@ -15,8 +15,8 @@ public class ProjectileWeaponBehaviour : MonoBehaviour
     {
         currentDamage = weaponData.Damage;
         currentSpeed = weaponData.Speed;
-        currentSpeed = weaponData.Cooldown;
-        currentSpeed = weaponData.Pierce;
+        currentCooldown = weaponData.Cooldown;
+        currentPierce = weaponData.Pierce;
     }
 
     protected virtual void Start()

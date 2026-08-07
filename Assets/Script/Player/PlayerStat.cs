@@ -5,10 +5,9 @@ public class PlayerStat : MonoBehaviour
 {
     public CharacterScriptableObject characterData;
 
+    public float currentHealth;
     [HideInInspector]
     public float currentMoveSpeed;
-    [HideInInspector]
-    public float currentHealth;
     [HideInInspector]
     public float currentMight;
     [HideInInspector]
@@ -59,6 +58,7 @@ public class PlayerStat : MonoBehaviour
         {
             isInvincible = false;
         }
+        Recovery();
     }
 
     public void IncreaseExperience(int amount)
@@ -115,6 +115,18 @@ public class PlayerStat : MonoBehaviour
             currentHealth = (heal > characterData.MaxHealth)?
                 characterData.MaxHealth:
                 heal;
+        }
+    }
+
+    void Recovery()
+    {
+        if (currentHealth < characterData.MaxHealth)
+        {
+            currentHealth += currentRecovery * Time.deltaTime;
+            if (currentHealth >= characterData.MaxHealth)
+            {
+                currentHealth = characterData.MaxHealth;
+            }
         }
     }
 }
