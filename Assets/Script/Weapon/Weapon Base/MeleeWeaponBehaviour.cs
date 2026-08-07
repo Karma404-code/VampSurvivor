@@ -31,6 +31,12 @@ public class MeleeWeaponBehaviour : MonoBehaviour
         {
             EnemyStats enemyStats = other.GetComponent<EnemyStats>();
             enemyStats.TakeDamange(currentDamage);
+        } else if(other.CompareTag("Prop"))
+        {
+            if(other.gameObject.TryGetComponent(out BreakableProps breakable))
+            {
+                breakable.TakeDamage(currentDamage);
+            }
         }
     }
 }

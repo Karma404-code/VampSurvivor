@@ -73,6 +73,13 @@ public class ProjectileWeaponBehaviour : MonoBehaviour
             EnemyStats enemyStats = other.GetComponent<EnemyStats>();
             enemyStats.TakeDamange(currentDamage);
             ReducePierce();
+        } else if(other.CompareTag("Prop"))
+        {
+            if(other.gameObject.TryGetComponent(out BreakableProps breakable))
+            {
+                breakable.TakeDamage(currentDamage);
+                ReducePierce();
+            }
         }
     }
 

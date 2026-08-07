@@ -27,7 +27,7 @@ public class EnemyStats : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private void OnCollisionStay2D(Collider2D collider)
+    private void OnCollisionStay2D(Collision2D collider)
     {
         if (collider.gameObject.CompareTag("Player")) {
             PlayerStat playerStat = collider.gameObject.GetComponent<PlayerStat>();

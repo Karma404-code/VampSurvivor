@@ -812,6 +812,7 @@ GameObject:
   - component: {fileID: 631310168}
   - component: {fileID: 631310167}
   - component: {fileID: 631310169}
+  - component: {fileID: 631310170}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1032,6 +1033,7 @@ MonoBehaviour:
   experience: 0
   level: 1
   experienceCap: 0
+  invincibilityDuration: 0.3
   levelRanges:
   - startLevel: 1
     endLevel: 3
@@ -1042,6 +1044,18 @@ MonoBehaviour:
   - startLevel: 4
     endLevel: 6
     experienceCapIncrease: 200
+--- !u!114 &631310170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631310161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98985ce4b02fc6c0d8947e1851269dd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCollector
 --- !u!1 &732789513
 GameObject:
   m_ObjectHideFlags: 0
@@ -1313,6 +1327,27 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 3
   m_ColliderType: 1
+--- !u!1 &1521520278 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 952942946856998294, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
+  m_PrefabInstance: {fileID: 1402981042391087032}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1521520279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521520278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eee77951271d51cb8f7115ad65c6a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropRateManager
+  drops:
+  - name: Experience Gem
+    itemPrefap: {fileID: 8886154820009196209, guid: 39104de6e570620df91653a1b4aef647, type: 3}
+    dropRate: 200
 --- !u!1 &1524417014
 GameObject:
   m_ObjectHideFlags: 0
@@ -1352,7 +1387,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1524417014}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc4330a487d1ce13289ee4e329ae5b8c, type: 3}
   m_Name: 
@@ -1562,7 +1597,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 952942946856998294, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1521520279}
   m_SourcePrefab: {fileID: 100100000, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
 --- !u!1001 &8265156383963851055
 PrefabInstance:

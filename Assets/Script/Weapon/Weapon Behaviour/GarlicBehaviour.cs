@@ -18,6 +18,13 @@ public class GarlicBehaviour : MeleeWeaponBehaviour
             enemyStats.TakeDamange(currentDamage);
 
             markedEnemies.Add(other.gameObject);
+        } else if(other.CompareTag("Prop"))
+        {
+            if(other.gameObject.TryGetComponent(out BreakableProps breakable) && !markedEnemies.Contains(other.gameObject))
+            {
+                breakable.TakeDamage(currentDamage);
+                markedEnemies.Add(other.gameObject);
+            }
         }
     }  
 }

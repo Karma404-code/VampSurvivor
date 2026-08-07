@@ -11,9 +11,11 @@ GameObject:
   - component: {fileID: 2644832312512212349}
   - component: {fileID: 1360523775428981109}
   - component: {fileID: -29346739951217887}
+  - component: {fileID: -8278558858365066724}
+  - component: {fileID: -5127063379513029373}
   m_Layer: 0
   m_Name: terrain_64
-  m_TagString: Untagged
+  m_TagString: Prop
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -139,3 +141,32 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.15625, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &-8278558858365066724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5845056621780574514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44f020931f12555249c1f80ad0a287ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BreakableProps
+  health: 10
+--- !u!114 &-5127063379513029373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5845056621780574514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eee77951271d51cb8f7115ad65c6a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropRateManager
+  drops:
+  - name: Health Potion
+    itemPrefap: {fileID: 4386747980090257725, guid: 93aa55643a11ccf91b725dc757460eb5, type: 3}
+    dropRate: 100
