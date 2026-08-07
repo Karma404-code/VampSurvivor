@@ -71,13 +71,13 @@ public class ProjectileWeaponBehaviour : MonoBehaviour
         if (other.CompareTag("Enemy"))
         {
             EnemyStats enemyStats = other.GetComponent<EnemyStats>();
-            enemyStats.TakeDamange(currentDamage);
+            enemyStats.TakeDamange(GetCurrentDamage());
             ReducePierce();
         } else if(other.CompareTag("Prop"))
         {
             if(other.gameObject.TryGetComponent(out BreakableProps breakable))
             {
-                breakable.TakeDamage(currentDamage);
+                breakable.TakeDamage(GetCurrentDamage());
                 ReducePierce();
             }
         }
@@ -90,5 +90,10 @@ public class ProjectileWeaponBehaviour : MonoBehaviour
         if (currentPierce <= 0) {
             Destroy(gameObject);
         }
+    }
+
+    public float GetCurrentDamage()
+    {
+        return currentDamage *= FindAnyObjectByType<PlayerStat>().currentMight;
     }
 }
