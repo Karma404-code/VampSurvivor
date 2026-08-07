@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class PlayerStat : MonoBehaviour
 {
-    public CharacterScriptableObject characterData;
+    CharacterScriptableObject characterData;
 
     public float currentHealth;
     [HideInInspector]
@@ -37,6 +37,8 @@ public class PlayerStat : MonoBehaviour
 
     void Awake()
     {
+        characterData = CharacterSelector.GetData();
+        CharacterSelector.Instance.DestroySingleton();
         currentHealth = characterData.MaxHealth;
         currentMoveSpeed = characterData.MoveSpeed;
         currentMight = characterData.Might;
