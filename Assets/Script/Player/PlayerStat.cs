@@ -34,6 +34,7 @@ public class PlayerStat : MonoBehaviour
     bool isInvincible;
 
     public List<LevelRange> levelRanges;
+    public List<GameObject> spawnedWeapons;
 
     void Awake()
     {
@@ -44,6 +45,8 @@ public class PlayerStat : MonoBehaviour
         currentMight = characterData.Might;
         currentRecovery = characterData.Recovery;
         currentProjectileSpeed = characterData.ProjectileSpeed;
+
+        SpawnedWeapon(characterData.StartingWeapon);
     }
 
     void Start()
@@ -130,5 +133,12 @@ public class PlayerStat : MonoBehaviour
                 currentHealth = characterData.MaxHealth;
             }
         }
+    }
+
+    public void SpawnedWeapon(GameObject weapon)
+    {
+        GameObject spawnedWeapon = Instantiate(weapon, transform.position, Quaternion.identity);
+        spawnedWeapon.transform.SetParent(transform);
+        spawnedWeapons.Add(spawnedWeapon);
     }
 }
