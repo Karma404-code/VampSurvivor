@@ -10,7 +10,8 @@ public class GameManager : MonoBehaviour
     {
         Gameplay,
         Paused,
-        GameOver
+        GameOver,
+        LevelUp
     }
 
     public GameState currentState;
@@ -19,6 +20,8 @@ public class GameManager : MonoBehaviour
     [Header("UI")]
     public GameObject pauseScreen;
     public GameObject resultScreen;
+    public GameObject levelUpScreen;
+
     public TextMeshProUGUI healthDisplay;
     public TextMeshProUGUI recoveryDisplay;
     public TextMeshProUGUI mightDisplay;
@@ -34,6 +37,12 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI levelReached;
     public TextMeshProUGUI totalTime;
 
+    [Header("Stop Watch")]
+    public float timeLimit;
+    float stopWatch;
+    public TextMeshProUGUI stopWatchDisplay;
+
+
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -47,6 +56,7 @@ public class GameManager : MonoBehaviour
         switch(currentState)
         {
             case GameState.Gameplay:
+                UpdateStopWatch();
                 PauseSystem();
                 break;
             case GameState.Paused:
@@ -60,6 +70,9 @@ public class GameManager : MonoBehaviour
                     Debug.Log("Game is over");
                 }
                 DisplayResult();
+                break;
+            case GameState.LevelUp:
+
                 break;
             default:
                 Debug.Log("Incorrect Game State");
@@ -112,6 +125,7 @@ public class GameManager : MonoBehaviour
     {
         pauseScreen.SetActive(false);
         resultScreen.SetActive(false);
+        levelUpScreen.SetActive(false);
     }
 
     public void GameOver()
@@ -122,6 +136,7 @@ public class GameManager : MonoBehaviour
     void DisplayResult()
     {
         resultScreen.SetActive(true);
+        stopWatchDisplay.enabled = false;
     }
 
     public void AssignChosenCharacterUI(CharacterScriptableObject characterData)
@@ -130,13 +145,42 @@ public class GameManager : MonoBehaviour
         characterName.text = characterData.Name;
     }
 
-    public void AssignLevelReached(int level)
+    public void AssignResultDetail(int level)
     {
         levelReached.text = "Level: " + level;
+        totalTime.text = "Time: " + stopWatch;
     }
 
-    public void AssignTotalTime(float time)
+    public void UpdateStopWatch()
     {
-       // totalTime.text = "Time: " + time;
+        stopWatch += Time.deltaTime;
+        UpdateStopWatchDisplay();
+        if (stopWatch >= timeLimit)
+        {
+            GameOver();
+        }
     }
+
+    void UpdateStopWatchDisplay()
+    {
+        int minute = Mathf.FloorToInt(stopWatch / 60);
+        int sec = Mathf.FloorToInt(stopWatch % 60);
+
+        stopWatchDisplay.text = string.Format("{0:00}:{1:00}",minute, sec);
+    }
+
+    public void LevelUp()
+    {
+        ChangeState(GameState.LevelUp);
+        levelUpScreen.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    public void LevelUpEnd()
+    {
+        levelUpScreen.SetActive(false);
+        ChangeState(GameState.Gameplay);
+        Time.timeScale = 1f;
+    }
+
 }

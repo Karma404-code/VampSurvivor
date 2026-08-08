@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Garlic Weapon
   m_EditorClassIdentifier: Assembly-CSharp::WeaponScriptableObject
   prefab: {fileID: 1351159388758522988, guid: a496dd9e1c37be8c99307f3ba751e86f, type: 3}
-  damage: 3
+  damage: 5
   speed: 0
-  cooldown: 5
+  cooldown: 4
   pierce: 0
   level: 1
   nextLevelPrefab: {fileID: 6141723791834214168, guid: ba466531c2b2d019b9cd34dbaa65e703, type: 3}

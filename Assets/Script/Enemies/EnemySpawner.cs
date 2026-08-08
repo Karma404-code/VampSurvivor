@@ -83,8 +83,8 @@ public class EnemySpawner : MonoBehaviour
                 if (enemyGroup.spawnCount < enemyGroup.enemyCount)
                 {
                     Vector2 spawnPosition = new Vector2(
-                        player.position.x + Random.Range(-10f, 10f),
-                        player.position.y + Random.Range(-10f, 10f)
+                        player.position.x + Random.Range(-25f, 25f),
+                        player.position.y + Random.Range(-25f, 25f)
                     );
                     Instantiate(enemyGroup.enemyPrefab, spawnPosition, Quaternion.identity);
                     enemyGroup.spawnCount++;

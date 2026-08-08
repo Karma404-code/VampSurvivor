@@ -171,6 +171,7 @@ public class PlayerStat : MonoBehaviour
             }
 
             experienceCap += experienceCapIncrease;
+            GameManager.Instance.LevelUp();
         }
     }
 
@@ -192,8 +193,8 @@ public class PlayerStat : MonoBehaviour
     {
         if (!GameManager.Instance.isGameOver)
         {
-            GameManager.Instance.AssignLevelReached(level);
-            GameManager.Instance.AssignTotalTime(99.99f);
+            GameManager.Instance.AssignResultDetail(level);
+//            GameManager.Instance.AssignTotalTime(99.99f);
             GameManager.Instance.GameOver();
         }
         // Destroy(gameObject);
