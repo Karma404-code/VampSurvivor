@@ -17,3 +17,5 @@ MonoBehaviour:
   speed: 10
   cooldown: 2
   pierce: 1
+  level: 1
+  nextLevelPrefab: {fileID: 1676626272458449943, guid: 8c937d3657ab6e642bd7414902483d38, type: 3}

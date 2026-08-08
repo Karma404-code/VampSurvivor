@@ -16,4 +16,5 @@ public class KnifeController : WeaponController
         spawnedKnife.transform.position = transform.position;
         spawnedKnife.GetComponent<KnifeBehaviour>().DirectionChecker(pm.LastMovedVector);
     }
+
 }

@@ -137,6 +137,6 @@ public class GameManager : MonoBehaviour
 
     public void AssignTotalTime(float time)
     {
-        totalTime.text = "Time: " + time;
+       // totalTime.text = "Time: " + time;
     }
 }

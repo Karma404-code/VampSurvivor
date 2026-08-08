@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: WingsPassiveItemScriptableObject
   m_EditorClassIdentifier: Assembly-CSharp::PassiveItemScriptableObject
   modifier: 50
+  level: 1

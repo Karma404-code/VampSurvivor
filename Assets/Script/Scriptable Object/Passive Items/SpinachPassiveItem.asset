@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: SpinachPassiveItem
   m_EditorClassIdentifier: Assembly-CSharp::PassiveItemScriptableObject
   modifier: 25
+  level: 1

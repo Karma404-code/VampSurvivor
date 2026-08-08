@@ -3,9 +3,13 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "PassiveItemScriptableObject", menuName = "Scriptable Objects/PassiveItemScriptableObject")]
 public class PassiveItemScriptableObject : ScriptableObject
 {
-    [SerializeField]
-    float modifier;
-    public float Modifier => modifier;
+    [SerializeField] private float modifier;
+    [SerializeField] private int level;
+    [SerializeField] private GameObject nextLevelPrefab;
 
+
+    public float Modifier => modifier;
+    public int Level => level;
+    public GameObject NextLevelPrefab => nextLevelPrefab;
 
 }
