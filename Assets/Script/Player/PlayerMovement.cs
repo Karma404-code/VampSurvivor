@@ -34,6 +34,8 @@ public class PlayerMovement : MonoBehaviour
 
     void InputManagement()
     {
+        if (GameManager.Instance.isGameOver) return;
+
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveY = Input.GetAxisRaw("Vertical");
 
@@ -59,6 +61,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Move()
     {
-        rb.linearVelocity = new Vector2(MoveDir.x * playerStat.currentMoveSpeed, MoveDir.y * playerStat.currentMoveSpeed);
+        if (GameManager.Instance.isGameOver) return;
+        rb.linearVelocity = new Vector2(MoveDir.x * playerStat.CurrentMoveSpeed, MoveDir.y * playerStat.CurrentMoveSpeed);
     }
 }

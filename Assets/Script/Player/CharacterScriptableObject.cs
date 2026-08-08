@@ -4,23 +4,30 @@ using UnityEngine;
 public class CharacterScriptableObject : ScriptableObject
 {
     [SerializeField]
-    private GameObject startingWeapon;
+    Sprite icon;
+    [SerializeField]
+    new string name;
 
     [SerializeField]
-    private float maxHealth;
+    GameObject startingWeapon;
 
     [SerializeField]
-    private float recovery;
+    float maxHealth;
 
     [SerializeField]
-    private float moveSpeed;
+    float recovery;
 
     [SerializeField]
-    private float might;
+    float moveSpeed;
 
     [SerializeField]
-    private float projectileSpeed;
+    float might;
 
+    [SerializeField]
+    float projectileSpeed;
+
+    public Sprite Icon => icon;
+    public string Name => name;
     public GameObject StartingWeapon => startingWeapon;
     public float MaxHealth => maxHealth;
     public float Recovery => recovery;

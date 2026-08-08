@@ -42,6 +42,6 @@ public class MeleeWeaponBehaviour : MonoBehaviour
 
     public float GetCurrentDamage()
     {
-        return currentDamage *= FindAnyObjectByType<PlayerStat>().currentMight;
+        return currentDamage *= FindAnyObjectByType<PlayerStat>().CurrentMight;
     }
 }

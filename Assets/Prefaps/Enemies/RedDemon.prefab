@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4854307435513059524}
   - component: {fileID: 1904541784683648840}
   - component: {fileID: 8586780171889990023}
+  - component: {fileID: 117957098777375562}
   m_Layer: 0
   m_Name: RedDemon
   m_TagString: Enemy
@@ -176,7 +177,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e9bf3423dae6a51db78ad9bf6e5b135, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  enemyData: {fileID: 11400000, guid: 74ae6e938caa6e5ff886f65f818d3268, type: 2}
+  enemyStats: {fileID: 0}
 --- !u!114 &8586780171889990023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,3 +191,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   enemyData: {fileID: 11400000, guid: 74ae6e938caa6e5ff886f65f818d3268, type: 2}
+  currentHealth: 0
+  currentMoveSpeed: 0
+  currentDamage: 0
+--- !u!114 &117957098777375562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952942946856998294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eee77951271d51cb8f7115ad65c6a4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropRateManager
+  drops:
+  - name: Experience Gem
+    itemPrefap: {fileID: 8886154820009196209, guid: 39104de6e570620df91653a1b4aef647, type: 3}
+    dropRate: 50

@@ -5,15 +5,83 @@ public class PlayerStat : MonoBehaviour
 {
     CharacterScriptableObject characterData;
 
-    public float currentHealth;
-    [HideInInspector]
-    public float currentMoveSpeed;
-    [HideInInspector]
-    public float currentMight;
-    [HideInInspector]
-    public float currentRecovery;
-    [HideInInspector]
-    public float currentProjectileSpeed;
+    float currentHealth;
+    float currentMoveSpeed;
+    float currentMight;
+    float currentRecovery;
+    float currentProjectileSpeed;
+
+    public float CurrentHealth
+    {
+        get { return currentHealth; }
+        set
+        {
+            if (currentHealth != value)
+            {
+                currentHealth = value;
+                if (GameManager.Instance != null) {
+                    GameManager.Instance.healthDisplay.text = "Health: " + currentHealth;
+                }
+            }
+        }
+    }
+    public float CurrentMoveSpeed
+    {
+        get { return currentMoveSpeed; }
+        set
+        {
+            if (currentMoveSpeed != value)
+            {
+                currentMoveSpeed = value;
+                if (GameManager.Instance != null) {
+                    GameManager.Instance.speedDisplay.text = "Speed: " + currentMoveSpeed;
+                }
+            }
+        }
+    }
+    public float CurrentMight
+    {
+        get { return currentMight; }
+        set
+        {
+            if (currentMight != value)
+            {
+                currentMight = value;
+                if (GameManager.Instance != null) {
+                    GameManager.Instance.mightDisplay.text = "Might: " + currentMight;
+                }
+            }
+        }
+    }
+    public float CurrentRecovery
+    {
+        get { return currentRecovery; }
+        set
+        {
+            if (currentRecovery != value)
+            {
+                currentRecovery = value;
+                if (GameManager.Instance != null) {
+                    GameManager.Instance.recoveryDisplay.text = "Recovery: " + CurrentRecovery;
+                }
+            }
+        }
+    }
+    public float CurrentProjectileSpeed
+    {
+        get { return currentProjectileSpeed; }
+        set
+        {
+            if (currentProjectileSpeed != value)
+            {
+                currentProjectileSpeed = value;
+                if (GameManager.Instance != null) {
+                    GameManager.Instance.projectileSpeedDisplay.text = "Projectile Speed: " + currentProjectileSpeed;
+                }
+            }
+        }
+    }
+
 
     [Header("Experience/Level")]
     public int experience;
@@ -33,25 +101,38 @@ public class PlayerStat : MonoBehaviour
     float invincibilityTimer;
     bool isInvincible;
 
+    InventoryManager inventoryManager;
+    public int weaponIndex;
+    public int passiveItemIndex;
+
     public List<LevelRange> levelRanges;
-    public List<GameObject> spawnedWeapons;
 
     void Awake()
     {
         characterData = CharacterSelector.GetData();
         CharacterSelector.Instance.DestroySingleton();
-        currentHealth = characterData.MaxHealth;
-        currentMoveSpeed = characterData.MoveSpeed;
-        currentMight = characterData.Might;
-        currentRecovery = characterData.Recovery;
-        currentProjectileSpeed = characterData.ProjectileSpeed;
 
+        CurrentHealth = characterData.MaxHealth;
+        CurrentMoveSpeed = characterData.MoveSpeed;
+        CurrentMight = characterData.Might;
+        CurrentRecovery = characterData.Recovery;
+        CurrentProjectileSpeed = characterData.ProjectileSpeed;
+
+        inventoryManager = FindAnyObjectByType<InventoryManager>();
         SpawnedWeapon(characterData.StartingWeapon);
     }
 
     void Start()
     {
         experienceCap = levelRanges[0].experienceCapIncrease;
+
+        GameManager.Instance.healthDisplay.text = "Health: " + currentHealth;
+        GameManager.Instance.recoveryDisplay.text = "Recovery: " + CurrentRecovery;
+        GameManager.Instance.mightDisplay.text = "Might: " + currentMight;
+        GameManager.Instance.speedDisplay.text = "Speed: " + currentMoveSpeed;
+        GameManager.Instance.projectileSpeedDisplay.text = "Projectile " + currentProjectileSpeed;
+
+        GameManager.Instance.AssignChosenCharacterUI(characterData);
     }
 
     void Update()
@@ -99,8 +180,8 @@ public class PlayerStat : MonoBehaviour
         {
             invincibilityTimer = invincibilityDuration;
             isInvincible = true;
-            currentHealth -= damage;
-            if (currentHealth <= 0)
+            CurrentHealth -= damage;
+            if (CurrentHealth <= 0)
             {
                 Kill();
             }
@@ -109,15 +190,21 @@ public class PlayerStat : MonoBehaviour
 
     void Kill()
     {
-        Destroy(gameObject);
+        if (!GameManager.Instance.isGameOver)
+        {
+            GameManager.Instance.AssignLevelReached(level);
+            GameManager.Instance.AssignTotalTime(99.99f);
+            GameManager.Instance.GameOver();
+        }
+        // Destroy(gameObject);
     }
 
     public void RestoreHealth(float amount)
     {
-        if (currentHealth < characterData.MaxHealth)
+        if (CurrentHealth < characterData.MaxHealth)
         {
-            float heal = currentHealth + amount;
-            currentHealth = (heal > characterData.MaxHealth)?
+            float heal = CurrentHealth + amount;
+            CurrentHealth = (heal > characterData.MaxHealth)?
                 characterData.MaxHealth:
                 heal;
         }
@@ -125,20 +212,42 @@ public class PlayerStat : MonoBehaviour
 
     void Recovery()
     {
-        if (currentHealth < characterData.MaxHealth)
+        if (CurrentHealth < characterData.MaxHealth)
         {
-            currentHealth += currentRecovery * Time.deltaTime;
-            if (currentHealth >= characterData.MaxHealth)
+            CurrentHealth += currentRecovery * Time.deltaTime;
+            if (CurrentHealth >= characterData.MaxHealth)
             {
-                currentHealth = characterData.MaxHealth;
+                CurrentHealth = characterData.MaxHealth;
             }
         }
     }
 
     public void SpawnedWeapon(GameObject weapon)
     {
+        if (weaponIndex >= inventoryManager.weaponSlots.Count - 1)
+        {
+            Debug.Log("Weapon Slot Limit Exceeded");
+            return;
+        }
+
         GameObject spawnedWeapon = Instantiate(weapon, transform.position, Quaternion.identity);
         spawnedWeapon.transform.SetParent(transform);
-        spawnedWeapons.Add(spawnedWeapon);
+
+        inventoryManager.AddWeapon(weaponIndex, spawnedWeapon.GetComponent<WeaponController>());
+        weaponIndex++;
+    }
+
+    public void SpawnedPassiveItem(GameObject item)
+    {
+        if (passiveItemIndex >= inventoryManager.passiveItemSlots.Count - 1)
+        {
+            Debug.Log("Passive Item Slot Limit Exceeded");
+            return;
+        }
+
+        GameObject spawnedPassiveItem = Instantiate(item, transform.position, Quaternion.identity);
+        spawnedPassiveItem.transform.SetParent(transform);
+        inventoryManager.AddPassiveItem(passiveItemIndex, spawnedPassiveItem.GetComponent<PassiveItem>());
+        passiveItemIndex++;
     }
 }

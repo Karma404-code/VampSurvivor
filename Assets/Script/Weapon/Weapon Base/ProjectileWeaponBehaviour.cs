@@ -94,6 +94,6 @@ public class ProjectileWeaponBehaviour : MonoBehaviour
 
     public float GetCurrentDamage()
     {
-        return currentDamage *= FindAnyObjectByType<PlayerStat>().currentMight;
+        return currentDamage *= FindAnyObjectByType<PlayerStat>().CurrentMight;
     }
 }
