@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
     float stopWatch;
     public TextMeshProUGUI stopWatchDisplay;
 
+    public bool choosingUpgrade = false;
     int level = 1;
 
     void Awake()
@@ -74,6 +75,12 @@ public class GameManager : MonoBehaviour
                 DisplayResult();
                 break;
             case GameState.LevelUp:
+                if (!choosingUpgrade)
+                {
+                    choosingUpgrade = true;
+                    Time.timeScale = 0f;
+                    levelUpScreen.SetActive(true);
+                }
                 break;
             default:
                 Debug.Log("Incorrect Game State");
@@ -173,13 +180,12 @@ public class GameManager : MonoBehaviour
     public void LevelUp()
     {
         ChangeState(GameState.LevelUp);
-        levelUpScreen.SetActive(true);
-        Time.timeScale = 0f;
         level++;
     }
 
     public void LevelUpEnd()
     {
+        choosingUpgrade = false;
         levelUpScreen.SetActive(false);
         ChangeState(GameState.Gameplay);
         Time.timeScale = 1f;

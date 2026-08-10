@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Blood Demon
   m_EditorClassIdentifier: Assembly-CSharp::EnemyScriptableObject
   moveSpeed: 4
-  maxHealth: 5
-  damage: 10
+  maxHealth: 10
+  damage: 20

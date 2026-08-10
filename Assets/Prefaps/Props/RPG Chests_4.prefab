@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44f020931f12555249c1f80ad0a287ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreakableProps
-  health: 10
+  health: 5
 --- !u!114 &7192439075659535118
 MonoBehaviour:
   m_ObjectHideFlags: 0

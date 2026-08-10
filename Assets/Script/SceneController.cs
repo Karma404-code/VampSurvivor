@@ -8,4 +8,9 @@ public class SceneController : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(name);
     }
+
+    public void Quit()
+    {
+        Application.Quit();
+    }
 }

@@ -26,7 +26,7 @@ public class PlayerStat : MonoBehaviour
                 currentHealth = value;
                 UpdateHealthBar();
                 if (GameManager.Instance != null) {
-                    GameManager.Instance.healthDisplay.text = "Health: " + currentHealth;
+                    GameManager.Instance.healthDisplay.text = "Health: " + (int) currentHealth;
                 }
             }
         }
@@ -113,6 +113,8 @@ public class PlayerStat : MonoBehaviour
 
     public List<LevelRange> levelRanges;
 
+    public GameObject Wings;
+
     void Awake()
     {
         characterData = CharacterSelector.GetData();
@@ -126,6 +128,7 @@ public class PlayerStat : MonoBehaviour
 
         inventoryManager = FindAnyObjectByType<InventoryManager>();
         SpawnedWeapon(characterData.StartingWeapon);
+        SpawnedPassiveItem(Wings);
     }
 
     void Start()

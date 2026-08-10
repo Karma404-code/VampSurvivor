@@ -19,3 +19,4 @@ MonoBehaviour:
   pierce: 0
   level: 1
   nextLevelPrefab: {fileID: 6141723791834214168, guid: ba466531c2b2d019b9cd34dbaa65e703, type: 3}
+  icon: {fileID: 4641043289130053377, guid: ea52b649dd9ea68839694128d23c72f3, type: 3}

@@ -17,11 +17,30 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (pm.MoveDir.x != 0 || pm.MoveDir.y !=0)
         {
+            if (pm.MoveDir.y > 0)
+            {
+                am.SetBool("Up", true);
+                am.SetBool("Down", false);
+            }
+
+            if (pm.MoveDir.y < 0 )
+            {
+                am.SetBool("Down", true);
+                am.SetBool("Up", false);
+            }
+
+            if (pm.MoveDir. y == 0)
+            {
+                am.SetBool("Up", false);
+                am.SetBool("Down", false);
+            }
             am.SetBool("Move", true);
             SpriteDirectionChecker();
         } else
         {
             am.SetBool("Move", false);
+            am.SetBool("Up", false);
+            am.SetBool("Down", false);
         }
     }
 

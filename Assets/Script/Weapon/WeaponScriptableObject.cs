@@ -10,6 +10,7 @@ public class WeaponScriptableObject : ScriptableObject
     [SerializeField] private int pierce;
     [SerializeField] private int level;
     [SerializeField] private GameObject nextLevelPrefab;
+    [SerializeField] private Sprite icon;
 
     public GameObject Prefab => prefab;
     public float Damage => damage;
@@ -18,4 +19,5 @@ public class WeaponScriptableObject : ScriptableObject
     public int Pierce => pierce;
     public int Level => level;
     public GameObject NextLevelPrefab => nextLevelPrefab;
+    public Sprite Icon => icon;
 }
