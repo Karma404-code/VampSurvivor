@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
     float stopWatch;
     public TextMeshProUGUI stopWatchDisplay;
 
+    int level = 1;
 
     void Awake()
     {
@@ -67,12 +68,12 @@ public class GameManager : MonoBehaviour
                 {
                     isGameOver = true;
                     Time.timeScale = 0f;
+                    AssignResultDetail();
                     Debug.Log("Game is over");
                 }
                 DisplayResult();
                 break;
             case GameState.LevelUp:
-
                 break;
             default:
                 Debug.Log("Incorrect Game State");
@@ -145,10 +146,10 @@ public class GameManager : MonoBehaviour
         characterName.text = characterData.Name;
     }
 
-    public void AssignResultDetail(int level)
+    public void AssignResultDetail()
     {
         levelReached.text = "Level: " + level;
-        totalTime.text = "Time: " + stopWatch;
+        totalTime.text = "Time: " + (int) stopWatch;
     }
 
     public void UpdateStopWatch()
@@ -174,6 +175,7 @@ public class GameManager : MonoBehaviour
         ChangeState(GameState.LevelUp);
         levelUpScreen.SetActive(true);
         Time.timeScale = 0f;
+        level++;
     }
 
     public void LevelUpEnd()

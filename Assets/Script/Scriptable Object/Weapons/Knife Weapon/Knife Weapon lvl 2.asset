@@ -15,7 +15,7 @@ MonoBehaviour:
   prefab: {fileID: 4970428197668863404, guid: 97cae2a6f14f0b1b9b255bf469f05270, type: 3}
   damage: 8
   speed: 15
-  cooldown: 0.3
+  cooldown: 0.8
   pierce: 2
   level: 2
   nextLevelPrefab: {fileID: 0}

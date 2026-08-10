@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class PlayerStat : MonoBehaviour
 {
@@ -11,6 +12,10 @@ public class PlayerStat : MonoBehaviour
     float currentRecovery;
     float currentProjectileSpeed;
 
+    public Image healthBar;
+    public Image expBar;
+    public int levelText;
+
     public float CurrentHealth
     {
         get { return currentHealth; }
@@ -19,6 +24,7 @@ public class PlayerStat : MonoBehaviour
             if (currentHealth != value)
             {
                 currentHealth = value;
+                UpdateHealthBar();
                 if (GameManager.Instance != null) {
                     GameManager.Instance.healthDisplay.text = "Health: " + currentHealth;
                 }
@@ -133,6 +139,7 @@ public class PlayerStat : MonoBehaviour
         GameManager.Instance.projectileSpeedDisplay.text = "Projectile " + currentProjectileSpeed;
 
         GameManager.Instance.AssignChosenCharacterUI(characterData);
+        UpdateHealthBar();
     }
 
     void Update()
@@ -181,6 +188,7 @@ public class PlayerStat : MonoBehaviour
         {
             invincibilityTimer = invincibilityDuration;
             isInvincible = true;
+            UpdateHealthBar();
             CurrentHealth -= damage;
             if (CurrentHealth <= 0)
             {
@@ -189,11 +197,25 @@ public class PlayerStat : MonoBehaviour
         }
     }
 
+    void UpdateHealthBar()
+    {
+        healthBar.fillAmount = currentHealth / characterData.MaxHealth;
+    }
+
+    void UpdateExperienceBar()
+    {
+
+    }
+
+    void UpdateLevelText()
+    {
+
+    }
+
     void Kill()
     {
         if (!GameManager.Instance.isGameOver)
         {
-            GameManager.Instance.AssignResultDetail(level);
 //            GameManager.Instance.AssignTotalTime(99.99f);
             GameManager.Instance.GameOver();
         }

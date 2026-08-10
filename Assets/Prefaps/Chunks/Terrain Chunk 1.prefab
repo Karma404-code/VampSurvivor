@@ -651,6 +651,9 @@ MonoBehaviour:
   - {fileID: 9038357964683466466, guid: 694429104895bacb881ca75a98f9d5ad, type: 3}
   - {fileID: 7246987572373733034, guid: e3e4813012d84b5ecbea4c7638386b6f, type: 3}
   - {fileID: 5903764301251098187, guid: c45d6ae0445d7ade09eb4345afcf8ef6, type: 3}
+  - {fileID: 5088144630465795950, guid: 569bb3aa3cc3fa79894018dca3e088dc, type: 3}
+  - {fileID: 2257731375726193022, guid: 4b1432b6e61542e188be1ac9bd748dba, type: 3}
+  - {fileID: 6457948032899737463, guid: 2276ce0ac9a354cb8b0d809e656aeb25, type: 3}
 --- !u!61 &2013564578044713974
 BoxCollider2D:
   m_ObjectHideFlags: 0
