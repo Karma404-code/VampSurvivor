@@ -2,14 +2,13 @@ using UnityEngine;
 
 public class WalkerObject
 {
-    public Vector2 position;
-    public Vector2 direction;
-    public float changeChance;
+    public Vector2 Position;
+    public Vector2 Direction;
+    public float ChanceToChange;
 
-    public WalkerObject(Vector2 pos, Vector2 dir, float chance)
-    {
-        position = pos;
-        direction = dir;
-        changeChance = chance;
+    public WalkerObject(Vector2 pos, Vector2 dir, float chanceToChange){
+        Position = pos;
+        Direction = dir;
+        ChanceToChange = chanceToChange;
     }
 }

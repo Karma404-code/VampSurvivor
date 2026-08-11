@@ -1,6 +1,7 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using System.Collections.Generic;
 
 public class WalkerGenerator : MonoBehaviour
 {
@@ -11,47 +12,56 @@ public class WalkerGenerator : MonoBehaviour
         EMPTY
     }
 
+    //Variables
     public Grid[,] gridHandler;
-    public List<WalkerObject> walkers;
+    public List<WalkerObject> Walkers;
     public Tilemap tileMap;
-    public Tile floor;
-    public Tile wall;
-    public int mapWidth;
-    public int mapHeight;
+    public List<Tile> Floors;
+    public Tile Wall;
+    public int MapWidth = 30;
+    public int MapHeight = 30;
 
-    public int maximumWalkers = 10;
-    public int tileCount = default;
-    public float fillPercentage = 0.7f;
-    public float waitTime = 0.05f;
+    public int MaximumWalkers = 10;
+    public int TileCount = default;
+    public float FillPercentage = 0.4f;
+    public float WaitTime = 0.05f;
 
     void Start()
     {
         InitializeGrid();
+
+        // After generating your map
+        float centerX = (MapWidth) / 2f;
+        float centerY = (MapHeight) / 2f;
+
+        // Move camera
+        Camera.main.transform.position = new Vector3(centerX, centerY, Camera.main.transform.position.z);
     }
 
     void InitializeGrid()
     {
-        walkers = new List<WalkerObject>(maximumWalkers);
-        gridHandler = new Grid[mapWidth, mapHeight];
+        gridHandler = new Grid[MapWidth, MapHeight];
 
-        for (int i = 0; i < mapWidth; i++)
+        for (int x = 0; x < gridHandler.GetLength(0); x++)
         {
-            for (int j = 0; j < mapHeight; j++)
+            for (int y = 0; y < gridHandler.GetLength(1); y++)
             {
-                gridHandler[i,j] = Grid.EMPTY;
+                gridHandler[x, y] = Grid.EMPTY;
             }
         }
 
-        Vector3Int tileCenter = new Vector3Int(mapWidth/2, mapHeight/2, 0);
-        WalkerObject currentWalker = new WalkerObject(new Vector2(tileCenter.x, tileCenter.y),
-                                                         GetDirection(),
-                                                         0.5f);
+        Walkers = new List<WalkerObject>();
 
-        gridHandler[tileCenter.x, tileCenter.y] = Grid.FLOOR;
-        tileMap.SetTile(tileCenter, floor);
+        Vector3Int TileCenter = new Vector3Int(gridHandler.GetLength(0) / 2, gridHandler.GetLength(1) / 2, 0);
 
-        tileCount++;
-        StartCoroutine(CreateFloor());
+        WalkerObject curWalker = new WalkerObject(new Vector2(TileCenter.x, TileCenter.y), GetDirection(), 0.5f);
+        gridHandler[TileCenter.x, TileCenter.y] = Grid.FLOOR;
+        tileMap.SetTile(TileCenter, Floors[Random.Range(0, Floors.Count)]);
+        Walkers.Add(curWalker);
+
+        TileCount++;
+
+        StartCoroutine(CreateFloors());
     }
 
     Vector2 GetDirection()
@@ -73,25 +83,25 @@ public class WalkerGenerator : MonoBehaviour
         }
     }
 
-    System.Collections.IEnumerator CreateFloor()
+    IEnumerator CreateFloors()
     {
-        bool hasCreatedFloor = false;
-
-        while ((float) tileCount / (float) gridHandler.Length < fillPercentage)
+        while ((float)TileCount / (float)gridHandler.Length < FillPercentage)
         {
-            foreach (WalkerObject curWalker in walkers)
+            bool hasCreatedFloor = false;
+            foreach (WalkerObject curWalker in Walkers)
             {
-                Vector3Int curPos = new Vector3Int((int)curWalker.position.x, (int)curWalker.position.y, 0);
+                Vector3Int curPos = new Vector3Int((int)curWalker.Position.x, (int)curWalker.Position.y, 0);
 
                 if (gridHandler[curPos.x, curPos.y] != Grid.FLOOR)
                 {
-                    tileMap.SetTile(curPos, floor);
-                    tileCount++;
+                    tileMap.SetTile(curPos, Floors[Random.Range(0, Floors.Count)]);
+                    TileCount++;
                     gridHandler[curPos.x, curPos.y] = Grid.FLOOR;
                     hasCreatedFloor = true;
                 }
             }
 
+            //Walker Methods
             ChanceToRemove();
             ChanceToRedirect();
             ChanceToCreate();
@@ -99,7 +109,7 @@ public class WalkerGenerator : MonoBehaviour
 
             if (hasCreatedFloor)
             {
-                yield return new WaitForSeconds(waitTime);
+                yield return new WaitForSeconds(WaitTime);
             }
         }
 
@@ -108,12 +118,12 @@ public class WalkerGenerator : MonoBehaviour
 
     void ChanceToRemove()
     {
-        int updatedCount = walkers.Count;
-        for (int i = 0; i <updatedCount; i++)
+        int updatedCount = Walkers.Count;
+        for (int i = 0; i < updatedCount; i++)
         {
-            if (UnityEngine.Random.value < walkers[i].changeChance && walkers.Count > 0)
+            if (UnityEngine.Random.value < Walkers[i].ChanceToChange && Walkers.Count > 1)
             {
-                walkers.RemoveAt(i);
+                Walkers.RemoveAt(i);
                 break;
             }
         }
@@ -121,46 +131,46 @@ public class WalkerGenerator : MonoBehaviour
 
     void ChanceToRedirect()
     {
-        for (int i = 0; i < walkers.Count; i++)
+        for (int i = 0; i < Walkers.Count; i++)
         {
-            if (UnityEngine.Random.value < walkers[i].changeChance)
+            if (UnityEngine.Random.value < Walkers[i].ChanceToChange)
             {
-                WalkerObject curWalker = walkers[i];
-                curWalker.direction = GetDirection();
-                walkers[i] = curWalker;
+                WalkerObject curWalker = Walkers[i];
+                curWalker.Direction = GetDirection();
+                Walkers[i] = curWalker;
             }
         }
     }
 
     void ChanceToCreate()
     {
-        int updatedCount = walkers.Count;
+        int updatedCount = Walkers.Count;
         for (int i = 0; i < updatedCount; i++)
         {
-            if (UnityEngine.Random.value < walkers[i].changeChance && walkers.Count < maximumWalkers)
+            if (UnityEngine.Random.value < Walkers[i].ChanceToChange && Walkers.Count < MaximumWalkers)
             {
                 Vector2 newDirection = GetDirection();
-                Vector2 newPosition = walkers[i].position;
+                Vector2 newPosition = Walkers[i].Position;
 
                 WalkerObject newWalker = new WalkerObject(newPosition, newDirection, 0.5f);
-                walkers.Add(newWalker);
+                Walkers.Add(newWalker);
             }
         }
     }
 
     void UpdatePosition()
     {
-        for (int i = 0; i < walkers.Count; i++)
+        for (int i = 0; i < Walkers.Count; i++)
         {
-            WalkerObject foundWalker = walkers[i];
-            foundWalker.position += foundWalker.direction;
-            foundWalker.position.x = Mathf.Clamp(foundWalker.position.x, 1, gridHandler.GetLength(0) - 2);
-            foundWalker.position.y = Mathf.Clamp(foundWalker.position.y, 1, gridHandler.GetLength(1) - 2);
-            walkers[i] = foundWalker;
+            WalkerObject FoundWalker = Walkers[i];
+            FoundWalker.Position += FoundWalker.Direction;
+            FoundWalker.Position.x = Mathf.Clamp(FoundWalker.Position.x, 1, gridHandler.GetLength(0) - 2);
+            FoundWalker.Position.y = Mathf.Clamp(FoundWalker.Position.y, 1, gridHandler.GetLength(1) - 2);
+            Walkers[i] = FoundWalker;
         }
     }
 
-    System.Collections.IEnumerator CreateWalls()
+    IEnumerator CreateWalls()
     {
         for (int x = 0; x < gridHandler.GetLength(0) - 1; x++)
         {
@@ -172,32 +182,32 @@ public class WalkerGenerator : MonoBehaviour
 
                     if (gridHandler[x + 1, y] == Grid.EMPTY)
                     {
-                        tileMap.SetTile(new Vector3Int(x + 1, y, 0), wall);
+                        tileMap.SetTile(new Vector3Int(x + 1, y, 0), Wall);
                         gridHandler[x + 1, y] = Grid.WALL;
                         hasCreatedWall = true;
                     }
                     if (gridHandler[x - 1, y] == Grid.EMPTY)
                     {
-                        tileMap.SetTile(new Vector3Int(x - 1, y, 0), wall);
+                        tileMap.SetTile(new Vector3Int(x - 1, y, 0), Wall);
                         gridHandler[x - 1, y] = Grid.WALL;
                         hasCreatedWall = true;
                     }
                     if (gridHandler[x, y + 1] == Grid.EMPTY)
                     {
-                        tileMap.SetTile(new Vector3Int(x, y + 1, 0), wall);
+                        tileMap.SetTile(new Vector3Int(x, y + 1, 0), Wall);
                         gridHandler[x, y + 1] = Grid.WALL;
                         hasCreatedWall = true;
                     }
                     if (gridHandler[x, y - 1] == Grid.EMPTY)
                     {
-                        tileMap.SetTile(new Vector3Int(x, y - 1, 0), wall);
+                        tileMap.SetTile(new Vector3Int(x, y - 1, 0), Wall);
                         gridHandler[x, y - 1] = Grid.WALL;
                         hasCreatedWall = true;
                     }
 
                     if (hasCreatedWall)
                     {
-                        yield return new WaitForSeconds(waitTime);
+                        yield return new WaitForSeconds(WaitTime);
                     }
                 }
             }
