@@ -193,6 +193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86356c31439742c5f93584ce57d6a923, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WalkerGenerator
+  Walkers: []
   tileMap: {fileID: 487532577}
   Floors:
   - {fileID: 11400000, guid: caeb7757dd7a881fc9c89ef0b4ec7f72, type: 2}
@@ -201,11 +202,23 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 83850307f7f74f3fcbdb834549941126, type: 2}
   - {fileID: 11400000, guid: 83850307f7f74f3fcbdb834549941126, type: 2}
   Wall: {fileID: 11400000, guid: e86eb465309a4f1bca3cfec565b14151, type: 2}
-  MapWidth: 100
-  MapHeight: 100
+  MapWidth: 50
+  MapHeight: 50
+  props:
+  - {fileID: 2257731375726193022, guid: 4b1432b6e61542e188be1ac9bd748dba, type: 3}
+  - {fileID: 6457948032899737463, guid: 2276ce0ac9a354cb8b0d809e656aeb25, type: 3}
+  - {fileID: 2396984735547023521, guid: 2847613b6f0c655db81f1be7b960106d, type: 3}
+  - {fileID: 1405702340342237939, guid: e015a38e7a18c79769d9406959d71286, type: 3}
+  - {fileID: 9003709411236228531, guid: f9f45e56acdd9c8efa877d57a50c1ed3, type: 3}
+  - {fileID: 5845056621780574514, guid: eaecfa56821fcb40ea4b1e9072c68c98, type: 3}
+  - {fileID: 3881006719252110317, guid: 8354a02dd08ceb86caa87475db9bac9e, type: 3}
+  - {fileID: 9038357964683466466, guid: 694429104895bacb881ca75a98f9d5ad, type: 3}
+  - {fileID: 7246987572373733034, guid: e3e4813012d84b5ecbea4c7638386b6f, type: 3}
+  - {fileID: 5903764301251098187, guid: c45d6ae0445d7ade09eb4345afcf8ef6, type: 3}
+  - {fileID: 5088144630465795950, guid: 569bb3aa3cc3fa79894018dca3e088dc, type: 3}
   MaximumWalkers: 20
   TileCount: 0
-  FillPercentage: 0.4
+  FillPercentage: 0.8
   WaitTime: 0
 --- !u!4 &474925230
 Transform:

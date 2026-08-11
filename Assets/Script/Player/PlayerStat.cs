@@ -115,6 +115,7 @@ public class PlayerStat : MonoBehaviour
 
     public GameObject Wings;
 
+
     void Awake()
     {
         characterData = CharacterSelector.GetData();
@@ -143,6 +144,9 @@ public class PlayerStat : MonoBehaviour
 
         GameManager.Instance.AssignChosenCharacterUI(characterData);
         UpdateHealthBar();
+
+        var walkerGenerator = FindAnyObjectByType<WalkerGenerator>();
+        transform.position = walkerGenerator.GetCenter();
     }
 
     void Update()

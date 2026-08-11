@@ -12,20 +12,32 @@ public class InventoryManager : MonoBehaviour
     public int[] weaponLevels = new int[6];
     public int[] passiveItemLevels = new int[6];
 
+    [System.Serializable]
     public class WeaponUpgrade
     {
-
+        public GameObject initialWeapon;
+        public WeaponScriptableObject weaponData;
     }
 
+    [System.Serializable]
     public class PassiveItemUpgrade
     {
-
+        public GameObject initialPassiveItem;
+        public PassiveItemScriptableObject passiveItemData;
     }
 
+    [System.Serializable]
     public class UpgradeUI
     {
-
+        public Text upgradeName;
+        public Text upgradeDes;
+        public Image upgradeIcon;
+        public Button upgradeButton;
     }
+
+    public List<WeaponUpgrade> weaponUpgradeOptions = new List<WeaponUpgrade>();
+    public List<PassiveItemUpgrade> passiveItemUpgradeOptions = new List<PassiveItemUpgrade>();
+    public List<UpgradeUI> upgradeUIOptions = new List<UpgradeUI>();
 
     public void AddWeapon(int index, WeaponController weapon)
     {
@@ -77,6 +89,14 @@ public class InventoryManager : MonoBehaviour
             AddPassiveItem(index, upgradedItem.GetComponent<PassiveItem>());
             Destroy(prevItem.gameObject);
             passiveItemLevels[index] = passiveItemSlots[index].passiveItemData.Level;
+        }
+    }
+
+    public void ApplyUpgradeOptions()
+    {
+        foreach(var option in upgradeUIOptions)
+        {
+
         }
     }
 }

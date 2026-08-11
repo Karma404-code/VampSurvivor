@@ -19,13 +19,13 @@ public class MapController : MonoBehaviour
 
     void Start()
     {
-        pm = FindAnyObjectByType<PlayerMovement>();
+        // pm = FindAnyObjectByType<PlayerMovement>();
     }
 
     void FixedUpdate()
     {
-        ChunkChecker();
-        ChunkOptimizer();
+        // ChunkChecker();
+        // ChunkOptimizer();
     }
 
     void ChunkChecker()

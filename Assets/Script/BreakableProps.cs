@@ -17,4 +17,12 @@ public class BreakableProps : MonoBehaviour
     {
         Destroy(gameObject);
     }
+
+    private void OnCollisionStay2D(Collision2D collider)
+    {
+        if (collider.gameObject.CompareTag("Player")) {
+            PlayerStat playerStat = collider.gameObject.GetComponent<PlayerStat>();
+            playerStat.TakeDamage(1);
+        }
+    }
 }

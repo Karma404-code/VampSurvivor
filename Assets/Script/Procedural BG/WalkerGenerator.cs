@@ -16,10 +16,12 @@ public class WalkerGenerator : MonoBehaviour
     public Grid[,] gridHandler;
     public List<WalkerObject> Walkers;
     public Tilemap tileMap;
+    public Tilemap tileMapWall;
     public List<Tile> Floors;
     public Tile Wall;
     public int MapWidth = 30;
     public int MapHeight = 30;
+    public List<GameObject> props;
 
     public int MaximumWalkers = 10;
     public int TileCount = default;
@@ -29,13 +31,43 @@ public class WalkerGenerator : MonoBehaviour
     void Start()
     {
         InitializeGrid();
+        AlignCamera();
 
+    }
+
+    public Vector3 GetCenter()
+    {
+        float centerX = (MapWidth) / 2f;
+        float centerY = (MapHeight) / 2f;
+
+        return new Vector3(centerX, centerY, 0);
+    }
+
+    void AlignCamera()
+    {
         // After generating your map
         float centerX = (MapWidth) / 2f;
         float centerY = (MapHeight) / 2f;
 
         // Move camera
         Camera.main.transform.position = new Vector3(centerX, centerY, Camera.main.transform.position.z);
+    }
+
+    void RandomizeProps()
+    {
+        int centerX = (MapWidth) / 2;
+        int centerY = (MapHeight) / 2;
+
+        for(int i = 0; i < 50; i++)
+        {
+            int x = Random.Range(0, MapWidth - 1);
+            int y = Random.Range(0, MapHeight - 1);
+            int propId = Random.Range(0, props.Count);
+            if (gridHandler[x,y] == Grid.FLOOR)
+            {
+                Instantiate(props[propId], new Vector2(x,y), Quaternion.identity);
+            }
+        }
     }
 
     void InitializeGrid()
@@ -182,25 +214,25 @@ public class WalkerGenerator : MonoBehaviour
 
                     if (gridHandler[x + 1, y] == Grid.EMPTY)
                     {
-                        tileMap.SetTile(new Vector3Int(x + 1, y, 0), Wall);
+                        tileMapWall.SetTile(new Vector3Int(x + 1, y, 0), Wall);
                         gridHandler[x + 1, y] = Grid.WALL;
                         hasCreatedWall = true;
                     }
                     if (gridHandler[x - 1, y] == Grid.EMPTY)
                     {
-                        tileMap.SetTile(new Vector3Int(x - 1, y, 0), Wall);
+                        tileMapWall.SetTile(new Vector3Int(x - 1, y, 0), Wall);
                         gridHandler[x - 1, y] = Grid.WALL;
                         hasCreatedWall = true;
                     }
                     if (gridHandler[x, y + 1] == Grid.EMPTY)
                     {
-                        tileMap.SetTile(new Vector3Int(x, y + 1, 0), Wall);
+                        tileMapWall.SetTile(new Vector3Int(x, y + 1, 0), Wall);
                         gridHandler[x, y + 1] = Grid.WALL;
                         hasCreatedWall = true;
                     }
                     if (gridHandler[x, y - 1] == Grid.EMPTY)
                     {
-                        tileMap.SetTile(new Vector3Int(x, y - 1, 0), Wall);
+                        tileMapWall.SetTile(new Vector3Int(x, y - 1, 0), Wall);
                         gridHandler[x, y - 1] = Grid.WALL;
                         hasCreatedWall = true;
                     }
@@ -212,6 +244,8 @@ public class WalkerGenerator : MonoBehaviour
                 }
             }
         }
+        RandomizeProps();
+        GameManager.Instance.MapGenerated();
     }
 
 }
