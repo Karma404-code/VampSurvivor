@@ -8,7 +8,6 @@ public class GameManager : MonoBehaviour
 
     public enum GameState
     {
-        Loading,
         Gameplay,
         Paused,
         GameOver,
@@ -22,7 +21,6 @@ public class GameManager : MonoBehaviour
     public GameObject pauseScreen;
     public GameObject resultScreen;
     public GameObject levelUpScreen;
-    public GameObject loadingScreen;
 
     public TextMeshProUGUI healthDisplay;
     public TextMeshProUGUI recoveryDisplay;
@@ -45,7 +43,7 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI stopWatchDisplay;
 
     public bool choosingUpgrade = false;
-    public bool generatingMap = true;
+    public bool generatingMap = false;
 
     int level = 1;
 
@@ -61,13 +59,6 @@ public class GameManager : MonoBehaviour
     {
         switch(currentState)
         {
-            case GameState.Loading:
-                if (generatingMap)
-                {
-                    loadingScreen.SetActive(true);
-                    Time.timeScale = 0f;
-                }
-                break;
             case GameState.Gameplay:
                 UpdateStopWatch();
                 PauseSystem();
@@ -99,14 +90,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void MapGenerated()
-    {
-        generatingMap = false;
-        Time.timeScale = 1f;
-        loadingScreen.SetActive(false);
-        ChangeState(GameState.Gameplay);
+    // public void MapGenerated()
+    // {
+    //     generatingMap = false;
+    //     Time.timeScale = 1f;
+    //     loadingScreen.SetActive(false);
+    //     ChangeState(GameState.Gameplay);
 
-    }
+    // }
 
     void ChangeState(GameState newState)
     {
@@ -154,7 +145,6 @@ public class GameManager : MonoBehaviour
         pauseScreen.SetActive(false);
         resultScreen.SetActive(false);
         levelUpScreen.SetActive(false);
-        loadingScreen.SetActive(false);
     }
 
     public void GameOver()

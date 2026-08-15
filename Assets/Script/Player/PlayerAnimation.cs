@@ -53,4 +53,16 @@ public class PlayerAnimation : MonoBehaviour
             sr.flipX = false;
         }
     }
+
+    public void PlayerHurt(int val)
+    {
+        if (val == 1)
+        {
+            am.SetBool("Hurt", true);
+        } else if (val == 0)
+        {
+            am.SetBool("Hurt", false);
+        }
+
+    }
 }

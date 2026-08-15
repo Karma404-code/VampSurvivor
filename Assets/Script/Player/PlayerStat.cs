@@ -115,6 +115,8 @@ public class PlayerStat : MonoBehaviour
 
     public GameObject Wings;
 
+    WorldGenerator worldGenerator;
+    PlayerAnimation playerAnimation;
 
     void Awake()
     {
@@ -145,8 +147,10 @@ public class PlayerStat : MonoBehaviour
         GameManager.Instance.AssignChosenCharacterUI(characterData);
         UpdateHealthBar();
 
-        var walkerGenerator = FindAnyObjectByType<WalkerGenerator>();
-        transform.position = walkerGenerator.GetCenter();
+        worldGenerator = FindAnyObjectByType<WorldGenerator>();
+        playerAnimation = FindAnyObjectByType<PlayerAnimation>();
+
+        transform.position = worldGenerator.SpawnPosition();
     }
 
     void Update()
@@ -154,9 +158,14 @@ public class PlayerStat : MonoBehaviour
         if (invincibilityTimer > 0)
         {
             invincibilityTimer -= Time.deltaTime;
+            playerAnimation.PlayerHurt(1);
+            GetComponent<Collider2D>().enabled = false;
         } else if (isInvincible)
         {
             isInvincible = false;
+            playerAnimation.PlayerHurt(0);
+            GetComponent<SpriteRenderer>().color = Color.white;
+            GetComponent<Collider2D>().enabled = true;
         }
         Recovery();
     }

@@ -4,6 +4,7 @@ public class PassiveItem : MonoBehaviour
 {
     protected PlayerStat playerStat;
     public PassiveItemScriptableObject passiveItemData;
+
     void Start()
     {
         playerStat = FindAnyObjectByType<PlayerStat>();
