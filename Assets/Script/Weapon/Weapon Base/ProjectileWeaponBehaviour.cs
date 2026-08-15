@@ -71,7 +71,7 @@ public class ProjectileWeaponBehaviour : MonoBehaviour
         if (other.CompareTag("Enemy"))
         {
             EnemyStats enemyStats = other.GetComponent<EnemyStats>();
-            enemyStats.TakeDamange(GetCurrentDamage());
+            enemyStats.TakeDamange(GetCurrentDamage(), transform.position, 4, 0.2f);
             ReducePierce();
         } else if(other.CompareTag("Prop"))
         {

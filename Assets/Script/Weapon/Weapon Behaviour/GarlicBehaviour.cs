@@ -15,7 +15,7 @@ public class GarlicBehaviour : MeleeWeaponBehaviour
         if (other.CompareTag("Enemy") && !markedEnemies.Contains(other.gameObject))
         {
             EnemyStats enemyStats = other.GetComponent<EnemyStats>();
-            enemyStats.TakeDamange(GetCurrentDamage());
+            enemyStats.TakeDamange(GetCurrentDamage(), transform.position);
 
             markedEnemies.Add(other.gameObject);
         } else if(other.CompareTag("Prop"))
