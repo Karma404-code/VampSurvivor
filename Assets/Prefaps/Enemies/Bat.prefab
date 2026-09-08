@@ -157,7 +157,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.29, y: 0.24}
+    oldSize: {x: 0.90625, y: 0.75}
     newSize: {x: 0.6875, y: 0.6875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -194,6 +194,9 @@ MonoBehaviour:
   currentHealth: 0
   currentMoveSpeed: 0
   currentDamage: 0
+  damageColor: {r: 1, g: 0, b: 0, a: 1}
+  damageFlashDuration: 0.2
+  deathFadeTime: 0.6
 --- !u!114 &117957098777375562
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,5 +211,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DropRateManager
   drops:
   - name: Experience Gem
-    itemPrefap: {fileID: 8886154820009196209, guid: 39104de6e570620df91653a1b4aef647, type: 3}
-    dropRate: 20
+    itemPrefap: {fileID: 6198425375587591744, guid: f8f5445158fd4564bb7c53b08ee8e9cc, type: 3}
+    dropRate: 100

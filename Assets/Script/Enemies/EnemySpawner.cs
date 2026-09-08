@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
+[System.Obsolete("Replaced by Spawn Manager")]
 public class EnemySpawner : MonoBehaviour
 {
     [System.Serializable]

@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a49f6ef52f38b6ab2afb333a356dcee6, type: 3}
+  m_Name: Lighting Ring
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  icon: {fileID: 6263828606046928227, guid: 66ec020ca62bf6430bf0cbb378874767, type: 3}
+  maxLevel: 5
+  behaviour: LightingRingWeapon
+  baseStats:
+    name: Lighting Ring
+    description: Leodoro!
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 3916971414697866958, guid: d3d3314e82c4418458068b855c8e23c1, type: 3}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 40
+    damageVariance: 0
+    area: 1
+    speed: 0
+    cooldown: 4
+    projectileInterval: 0.05
+    knockback: 1
+    number: 2
+    piercing: 0
+    maxInstance: 50
+  linearGrowth:
+  - name: Lighting Ring
+    description: Bang!
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 5
+    damageVariance: 0
+    area: 0.3
+    speed: 0
+    cooldown: 0
+    projectileInterval: 0
+    knockback: 3
+    number: 0
+    piercing: 0
+    maxInstance: 0
+  - name: Lighting Ring
+    description: Bang!
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 5
+    damageVariance: 0
+    area: 0.3
+    speed: 0
+    cooldown: 0
+    projectileInterval: 0
+    knockback: 3
+    number: 0
+    piercing: 0
+    maxInstance: 0
+  randomGrowth:
+  - name: 
+    description: 
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 0
+    damageVariance: 0
+    area: 0
+    speed: 0
+    cooldown: 0
+    projectileInterval: 0
+    knockback: 0
+    number: 0
+    piercing: 0
+    maxInstance: 0

@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a49f6ef52f38b6ab2afb333a356dcee6, type: 3}
+  m_Name: Simitar
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  icon: {fileID: -5966590967073319584, guid: ea52b649dd9ea68839694128d23c72f3, type: 3}
+  maxLevel: 5
+  behaviour: AxeWeapon
+  baseStats:
+    name: 'Axe '
+    description: Axe go round
+    projectilePrefab: {fileID: 4367775538432955783, guid: 9df5c43193d71c342823d6a7d1d7a6c1, type: 3}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 3
+    damage: 8
+    damageVariance: 0
+    area: 0
+    speed: 5
+    cooldown: 3
+    projectileInterval: 2
+    knockback: 5
+    number: 3
+    piercing: 4
+    maxInstance: 50
+  linearGrowth:
+  - name: Axe
+    description: Axe Weapom
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 0
+    damageVariance: 0
+    area: 0
+    speed: 3
+    cooldown: 0
+    projectileInterval: 0
+    knockback: 3
+    number: 0
+    piercing: 0
+    maxInstance: 0
+  - name: Axe
+    description: 
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 0
+    damageVariance: 0
+    area: 0
+    speed: 0
+    cooldown: 2
+    projectileInterval: 0
+    knockback: 0
+    number: 0
+    piercing: 0
+    maxInstance: 0
+  randomGrowth:
+  - name: 
+    description: 
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 0
+    damageVariance: 0
+    area: 0
+    speed: 0
+    cooldown: 0
+    projectileInterval: 0
+    knockback: 0
+    number: 0
+    piercing: 0
+    maxInstance: 0

@@ -21,8 +21,13 @@ public class EnemyStats : MonoBehaviour
     SpriteRenderer sr;
     EnemyMovement em;
 
+    public static int count;
+
     void Awake()
     {
+
+        count++;
+
         currentHealth = enemyData.MaxHealth;
         currentMoveSpeed = enemyData.MoveSpeed;
         currentDamage = enemyData.Damage;
@@ -52,6 +57,7 @@ public class EnemyStats : MonoBehaviour
             sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, (1 - t / deathFadeTime) * originalAlpha);
         }
 
+        count--;
         Destroy(gameObject);
     }
 
@@ -70,7 +76,7 @@ public class EnemyStats : MonoBehaviour
 
     void Kill()
     {
-        Destroy(gameObject);
+        StartCoroutine(KillFade());
     }
 
     private void OnCollisionStay2D(Collision2D collider)

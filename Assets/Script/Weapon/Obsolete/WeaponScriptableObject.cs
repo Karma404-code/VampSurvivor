@@ -4,6 +4,8 @@ using UnityEngine;
 public class WeaponScriptableObject : ScriptableObject
 {
     [SerializeField] private GameObject prefab;
+    [SerializeField] private string weaponName;
+    [SerializeField] private string description;
     [SerializeField] private float damage;
     [SerializeField] private float speed;
     [SerializeField] private float cooldown;
@@ -13,6 +15,8 @@ public class WeaponScriptableObject : ScriptableObject
     [SerializeField] private Sprite icon;
 
     public GameObject Prefab => prefab;
+    public string WeaponName => weaponName;
+    public string Description => description;
     public float Damage => damage;
     public float Speed => speed;
     public float Cooldown => cooldown;

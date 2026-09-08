@@ -47,7 +47,7 @@ public class WorldGenerator : MonoBehaviour
             for (int y = -height / 2; y < height / 2; y++)
             {
                 float terrainNoiseVal = Mathf.PerlinNoise(x * terrainNoiseScale, y * terrainNoiseScale);
-                float treeNoiseVal = Mathf.PerlinNoise(x * treeNoiseScale, y * treeNoiseScale);
+                // float treeNoiseVal = Mathf.PerlinNoise(x * treeNoiseScale, y * treeNoiseScale);
                 Vector3Int tilePos = new Vector3Int(x, y, 0);
 
                 bool isEdge = Mathf.Abs(x) >= width / 2 - 1 || Mathf.Abs(y) >= height / 2 - 1;

@@ -43,7 +43,8 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI stopWatchDisplay;
 
     public bool choosingUpgrade = false;
-    public bool generatingMap = false;
+
+    public GameObject playerObject;
 
     int level = 1;
 
@@ -149,6 +150,7 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        SaveManager.Save();
         ChangeState(GameState.GameOver);
     }
 
@@ -158,7 +160,7 @@ public class GameManager : MonoBehaviour
         stopWatchDisplay.enabled = false;
     }
 
-    public void AssignChosenCharacterUI(CharacterScriptableObject characterData)
+    public void AssignChosenCharacterUI(CharacterData characterData)
     {
         characterIcon.sprite = characterData.Icon;
         characterName.text = characterData.Name;
@@ -192,6 +194,7 @@ public class GameManager : MonoBehaviour
     {
         ChangeState(GameState.LevelUp);
         level++;
+        playerObject.SendMessage("RemoveAndApplyUpgrades");
     }
 
     public void LevelUpEnd()

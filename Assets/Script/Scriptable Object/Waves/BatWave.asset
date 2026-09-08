@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3a854a1c093a29828d6820acf7c2897, type: 3}
+  m_Name: BatWave
+  m_EditorClassIdentifier: Assembly-CSharp::WaveData
+  spawnablePrefabs:
+  - {fileID: 952942946856998294, guid: b186f8043813857239580169202509c3, type: 3}
+  - {fileID: 952942946856998294, guid: 55fcc3c1ded6e893993aa4a7fb82df0b, type: 3}
+  - {fileID: 952942946856998294, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
+  - {fileID: 952942946856998294, guid: 1c18d518064777a6bb5e2d40410230ee, type: 3}
+  - {fileID: 952942946856998294, guid: 1c18d518064777a6bb5e2d40410230ee, type: 3}
+  - {fileID: 952942946856998294, guid: b186f8043813857239580169202509c3, type: 3}
+  - {fileID: 952942946856998294, guid: b186f8043813857239580169202509c3, type: 3}
+  - {fileID: 952942946856998294, guid: 68d1cd56ccacde474a2a72fd51bedc4d, type: 3}
+  - {fileID: 952942946856998294, guid: 55fcc3c1ded6e893993aa4a7fb82df0b, type: 3}
+  spawnInterval: {x: 1, y: 2}
+  spawnPerTick: {x: 1, y: 8}
+  duration: 60
+  startingCount: 5
+  totalSpawn: 100
+  exitCondition: 1
+  mustKillAll: 1
+  spawnCount: 0
